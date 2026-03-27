@@ -88,85 +88,88 @@ function navigateToHomePage() {
   Toaster.postMessage("navigateToHomePage");
 }
 
+function navigateToARVirtualTryOn() {
+  Toaster.postMessage("navigateToARVirtualTryOn");
+}
 
 
 
 // brandingSwiper 
 const swiper = new Swiper(".brandingSwiper", {
-        effect: "coverflow",
-        spaceBetween: 30,
-        centeredSlides: true,
-        loop: true,
-        autoplay: {
-          delay: 3000,
-          disableOnInteraction: false,
-        },
-        coverflowEffect: {
-          rotate: 30,
-          stretch: 0,
-          depth: 100,
-          modifier: 1,
-          slideShadows: true,
-        },
-        pagination: {
-          el: ".swiper-pagination",
-          clickable: true,
-        },
-        navigation: {
-          nextEl: ".swiper-button-next",
-          prevEl: ".swiper-button-prev",
-        },
-        on: {
-          autoplayTimeLeft(s, time, progress) {
-            const circle = document.querySelector(".autoplay-progress svg");
-            const content = document.querySelector(".autoplay-progress span");
-            circle.style.setProperty("--progress", 1 - progress);
-            content.textContent = `${Math.ceil(time / 1000)}s`;
-          },
-        },
-      });
+  effect: "coverflow",
+  spaceBetween: 30,
+  centeredSlides: true,
+  loop: true,
+  autoplay: {
+    delay: 3000,
+    disableOnInteraction: false,
+  },
+  coverflowEffect: {
+    rotate: 30,
+    stretch: 0,
+    depth: 100,
+    modifier: 1,
+    slideShadows: true,
+  },
+  pagination: {
+    el: ".swiper-pagination",
+    clickable: true,
+  },
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+  on: {
+    autoplayTimeLeft(s, time, progress) {
+      const circle = document.querySelector(".autoplay-progress svg");
+      const content = document.querySelector(".autoplay-progress span");
+      circle.style.setProperty("--progress", 1 - progress);
+      content.textContent = `${Math.ceil(time / 1000)}s`;
+    },
+  },
+});
 
-     AOS.init({
-      duration: 600,
-      once: false
-    });
-
-
-
-    // services 
+AOS.init({
+  duration: 600,
+  once: false
+});
 
 
-      function toggleExtraTabs() {
-        const extraTabs = document.getElementById("extraTabs");
-        const toggleText = document.getElementById("toggleText");
-        const toggleIcon = document.getElementById("toggleIcon");
 
-        if (extraTabs.classList.contains("hidden")) {
-          extraTabs.classList.remove("hidden");
-          toggleText.textContent = "Show Less";
-          toggleIcon.classList.add("rotate-180");
-        } else {
-          extraTabs.classList.add("hidden");
-          toggleText.textContent = "Show More";
-          toggleIcon.classList.remove("rotate-180");
-        }
-      }
+// services 
 
 
-      
-    // backToTopBtn 
-     const backToTopBtn = document.getElementById("backToTopBtn");
+function toggleExtraTabs() {
+  const extraTabs = document.getElementById("extraTabs");
+  const toggleText = document.getElementById("toggleText");
+  const toggleIcon = document.getElementById("toggleIcon");
 
-      // Show/hide button on scroll
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) {
-          backToTopBtn.classList.remove("hidden");
-        } else {
-          backToTopBtn.classList.add("hidden");
-        }
-      });
+  if (extraTabs.classList.contains("hidden")) {
+    extraTabs.classList.remove("hidden");
+    toggleText.textContent = "Show Less";
+    toggleIcon.classList.add("rotate-180");
+  } else {
+    extraTabs.classList.add("hidden");
+    toggleText.textContent = "Show More";
+    toggleIcon.classList.remove("rotate-180");
+  }
+}
 
-      // Scroll to top on click
-      backToTopBtn.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+
+
+// backToTopBtn 
+const backToTopBtn = document.getElementById("backToTopBtn");
+
+// Show/hide button on scroll
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 300) {
+    backToTopBtn.classList.remove("hidden");
+  } else {
+    backToTopBtn.classList.add("hidden");
+  }
+});
+
+// Scroll to top on click
+backToTopBtn.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
